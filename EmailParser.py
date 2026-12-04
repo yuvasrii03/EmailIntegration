@@ -1,4 +1,5 @@
 #Fetch from file
+import json
 import smtplib
 from warnings import catch_warnings
 
@@ -141,10 +142,12 @@ def createIncidents(data,attachment):
     password = "ymFEr!-Y3G8v"
 
     complete_url=f"{url}/api/now/table/incident"
+    htmldata = json2html.convert(json=data)
 
     payload={
-        "short_description": f"Please find the server details{data}",
+        "short_description": f"Please find the server details{json.dumps(data)}",
         "description":"Server status",
+        "work_notes": f"[code]{htmldata}[/code]",
         "urgency":1,
         "impact":1
     }
@@ -157,13 +160,22 @@ def createIncidents(data,attachment):
             ticketid = response["result"]["number"]
             sysid = response["result"]["sys_id"]
             output =  f"Ticketid : {ticketid},sys_id : {sysid}"
+
             if(attachment==True):
-                params = {
-                    "table_name": "incident",
-                    "table_sys_id": sysid,
-                    "file_name": os.path.basename("server_details.json")
-                }
-                response = requests.post(complete_url, auth=(user, password), json=payload, timeout=5)
+                filepath = "Samplelog.txt"
+                with open(filepath, "rb") as f:
+                    response_attachment = requests.post(
+                        f"{url}/api/now/attachment/upload",
+                        auth=(user,password),
+                        data={"table_name": "incident", "table_sys_id": sysid},
+                        files={"uploadFile": (os.path.basename(filepath), f)},
+                    )
+                if response_attachment.status_code == 200 or response_attachment.status_code == 201:
+                    return  f"Successfully attached file /n create output : {output}"
+
+
+            else:
+                return output
 
 
         else:
@@ -208,8 +220,8 @@ def closeIncident(sys_id):
         return err
 
 
-filepath="C:\\Users\\baska\\PycharmProjects\\AWS Billing_EmailIntegrations\\Tabledata.html"
-#filepath="C:\\Users\\baska\\PycharmProjects\\AWS Billing_EmailIntegrations\\Emaisample.html"
+#filepath="C:\\Users\\baska\\PycharmProjects\\AWS Billing_EmailIntegrations\\Tabledata.html"
+filepath="C:\\Users\\baska\\PycharmProjects\\AWS Billing_EmailIntegrations\\Emaisample.html"
 #filepath="Samplelog.txt"
 
 # 5. Main Router: Inspect content and call the right parser
