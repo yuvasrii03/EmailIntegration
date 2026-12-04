@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee and Server Dashboard</title>
+</head>
+<body>
+    <h1>Company Dashboard</h1>
+
+    <section id="employees">
+        <div class="employee" data-team="Support">
+            <h2 class="name">John</h2>
+            <p class="emp-id">101</p>
+            <span class="status active">Active</span>
+            <a class="profile" href="/employees/101">View Profile</a>
+        </div>
+
+        <div class="employee" data-team="Cloud">
+            <h2 class="name">David</h2>
+            <p class="emp-id">102</p>
+            <span class="status inactive">Inactive</span>
+            <a class="profile" href="/employees/102">View Profile</a>
+        </div>
+
+        <div class="employee" data-team="Automation">
+            <h2 class="name">Priya</h2>
+            <p class="emp-id">103</p>
+            <span class="status active">Active</span>
+            <a class="profile" href="/employees/103">View Profile</a>
+        </div>
+    </section>
+
+    <section id="department">
+        <h3>IT Department</h3>
+        <p>Application Support</p>
+        <p>Cloud Operations</p>
+    </section>
+
+    <ul class="skills">
+        <li>Python</li>
+        <li>AWS</li>
+        <li>DevOps</li>
+        <li>Linux</li>
+    </ul>
+
+    <div class="server-list">
+        <div class="server" data-region="India">
+            <h3>S0001</h3>
+            <p class="cpu">CPU: 85%</p>
+            <p class="memory">Memory: 70%</p>
+            <span class="server-status">Running</span>
+        </div>
+
+        <div class="server" data-region="USA">
+            <h3>S0002</h3>
+            <p class="cpu">CPU: 95%</p>
+            <p class="memory">Memory: 90%</p>
+            <span class="server-status">Stopped</span>
+        </div>
+
+        <div class="server" data-region="India">
+            <h3>S0003</h3>
+            <p class="cpu">CPU: 40%</p>
+            <p class="memory">Memory: 50%</p>
+            <span class="server-status">Running</span>
+        </div>
+    </div>
+
+    <a href="https://example.com">Company Website</a>
+    <img src="logo.png" alt="Company Logo">
+
+    <div class="message">
+        <p>Application is healthy</p>
+        <p>Last checked: 09:30 AM</p>
+    </div>
+
+    <div class="nested">
+        <div class="outer">
+            Outer text
+            <div class="inner">
+                Inner text
+                <span>Deep nested text</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="logs">
+        <p>INFO Application started</p>
+        <p>WARNING High CPU usage on S0002</p>
+        <p>ERROR Connection timeout</p>
+    </div>
+</body>
+</html>
