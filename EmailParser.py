@@ -190,9 +190,9 @@ def createIncidents(data,attachment):
 def closeIncident(sys_id):
 
     import requests
-    url = "https://dev505043.service-now.com"
+    url = "https://service-now.com"
     user = "admin"
-    password = "ymFEr!-Y3G8v"
+    password = ""
     sys_id = sys_id.split("sys_id")[1].replace(":", "").strip()
     complete_url = f"{url}/api/now/table/incident/{sys_id}"
 
